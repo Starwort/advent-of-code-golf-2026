@@ -1,2 +1,2 @@
-a=$<.map(&:to_i).tally
-%i[max_by min_by].map{p a.send(it,3){_2}.map{it[0]}.inject:*}
+a,b,c,*,x,y,z=$<.map(&:to_i).tally.sort_by{_2}.to_h.keys
+p x*y*z,a*b*c
