@@ -1,0 +1,1 @@
+$H{-$_}++for<>;$"="*";@A=sort{$H{$b}-$H{$a}}keys%H;print-eval,$/for"@A[0..2]","@A[-3..-1]"
