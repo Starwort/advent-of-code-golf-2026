@@ -1,2 +1,2 @@
-t=table(scan("stdin"))
-for(i in 0:1)dput(prod(strtoi(names(sort(t,!i))[1:3])))
+w=tabulate(scan("stdin"))
+for(d in 0:1)dput(prod(order(0/(w=-w)+w)[1:3]))
