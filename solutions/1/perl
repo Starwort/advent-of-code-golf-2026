@@ -1,1 +1,1 @@
-$H{-$_}++for<>;$"="*";@A=sort{$H{$b}-$H{$a}}keys%H;print-eval,$/for"@A[0..2]","@A[-3..-1]"
+@A=glob`sort|uniq -c|sort -n`;print$A[-1]*$A[-3]*$A[-5],$/,$A[1]*$A[3]*$A[5]
