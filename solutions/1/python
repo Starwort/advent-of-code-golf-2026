@@ -1,3 +1,3 @@
 a=*map(int,open(0)),
-a=sorted({*a},key=a.count)
-for b,c,d,*x in a[-3:],a:print(b*c*d)
+x,y,z,*_,b,c,d=sorted({*a},key=a.count)
+print(b*c*d,x*y*z)
