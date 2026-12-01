@@ -27,6 +27,6 @@ If you wish to submit solutions, please use [the bot](https://discord.com/api/oa
 
 ## Leaderboard
 
-Day | JavaScript (Node.js) | K (ngn/k) | Python
---: | --- | --- | ---
-1 | [145 - luke0061](./solutions/1/node) | [16 - ovs00](./solutions/1/k_ngn) | [85 - livingboxy](./solutions/1/python)
+Day | JavaScript (Node.js) | K (ngn/k) | Python | R
+--: | --- | --- | --- | ---
+1 | [145 - luke0061](./solutions/1/node) | [16 - ovs00](./solutions/1/k_ngn) | [85 - livingboxy](./solutions/1/python) | [78 - ovs00](./solutions/1/r)

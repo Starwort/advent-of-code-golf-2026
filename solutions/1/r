@@ -1,0 +1,2 @@
+t=table(scan("stdin"))
+for(i in 0:1)dput(prod(strtoi(names(sort(t,!i))[1:3])))
