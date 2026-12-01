@@ -1,1 +1,1 @@
-$_=lines.Bag;put ([*] (my@A=.sort(-*.value)>>.key)[0..2])," ",[*] @A[*-3..*-1]
+$_=lines.Bag;put ([*] (my@A=.sort(*.value)>>.key)[*-3..*-1])," ",[*] @A[0..2]
