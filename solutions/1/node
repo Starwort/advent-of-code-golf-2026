@@ -1,0 +1,2 @@
+process.stdin.some(a=>console.log((f=x=>([A,B,C]=[...new Set((a+="").split`
+`)].sort((s,t)=>(g=u=>x*a.split(u).length)(s)-g(t)))^A*B*C)(-1),f(1)))

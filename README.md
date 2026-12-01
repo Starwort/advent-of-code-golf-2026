@@ -1,8 +1,8 @@
-# Advent of Code Golf
+# Advent of Code Golf 2026
 
 ![Advent of Code Golf icon](./advent-of-code-golf.png)
 
-This is a community project for Advent of Code Golf - anyone can submit a
+This is a community project for Advent of Code Golf 2026 - anyone can submit a
 solution to any day, in any language (supported by [Attempt This
 Online](https://ato.pxeger.com)), and the shortest one for each language wins.
 This file will be maintained by the `solution-bot` and will contain the current
@@ -27,4 +27,6 @@ If you wish to submit solutions, please use [the bot](https://discord.com/api/oa
 
 ## Leaderboard
 
-None yet
+Day | JavaScript (Node.js) | K (ngn/k) | Python
+--: | --- | --- | ---
+1 | [146 - luke0061](./solutions/1/node) | [16 - ovs00](./solutions/1/k_ngn) | [85 - livingboxy](./solutions/1/python)
