@@ -1,0 +1,1 @@
+any(print(sum(len(x)for(i)in(max(next(u)))for(j)in(y)))for(a)in(list(range(int(x))for(x)in(open(int())))for(d)in(dir()))for(u)in(((x)for(c)in(r)or(reversed(next(iter(a))))for(x)in(zip(set(a)))if(sum((y)in(x)for(y)in(a))is(c)))for(r)in(min(enumerate(a))))for(x)in(next(u))for(y)in(next(u)))
