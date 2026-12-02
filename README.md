@@ -30,4 +30,4 @@ If you wish to submit solutions, please use [the bot](https://discord.com/api/oa
 Day | JavaScript (Node.js) | K (ngn/k) | Perl | Python | R | Raku (Perl 6) (rakudo) | Ruby
 --: | --- | --- | --- | --- | --- | --- | ---
 1 | [145 - luke0061](./solutions/1/node) | [16 - ovs00](./solutions/1/k_ngn) | [76 - friedchickenblob](./solutions/1/perl) | [79 - biz314](./solutions/1/python) | [73 - ovs00](./solutions/1/r) | [73 - friedchickenblob](./solutions/1/raku) | [70 - friedchickenblob](./solutions/1/ruby)
-2 | - | [33 - twobular](./solutions/2/k_ngn) | - | [66 - _tessaract](./solutions/2/python) | - | - | -
+2 | - | [29 - twobular](./solutions/2/k_ngn) | - | [66 - _tessaract](./solutions/2/python) | - | - | -
