@@ -1,5 +1,2 @@
-d=[*map("roygbv".index,*open(0))]
-def p(P=0):
- for i in d:r=P%6;D=(i-r-1)%6+1;P+=D
- print(P)
-p();d.sort(key=lambda i:-i%6);p()
+s=input()
+t=0;print(max(t:=('roygbv'*999).find(v,t+1)for v in s),6*len(s)-5)
