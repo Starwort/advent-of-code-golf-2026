@@ -1,0 +1,3 @@
+`~`=utf8ToInt
+c=6-diff(c(1,match(~readLines("stdin"),~"rvbgyo")))%%6
+cat(sum(c),sum(6+!c)-5)
