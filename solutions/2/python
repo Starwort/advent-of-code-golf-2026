@@ -1,3 +1,3 @@
-P=t=0
-for c in input():P+=("oygbv".find(c)-P)%6+1;t+=6
-print(P,t-5)
+P=t=-5
+for c in input():P+=("orvbg".find(c)-P)%6;t+=6
+print(t-P,t)
