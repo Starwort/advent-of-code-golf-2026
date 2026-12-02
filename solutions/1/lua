@@ -1,0 +1,3 @@
+a={}b={}for t in io.lines()do b[t]=1+(b[t]or 0)a[#a+1]=({t})[b[t]]end
+table.sort(a,load'x,y=...return b[x]<b[y]')U=table.unpack
+A,B,C=select(#a-2,U(a))a,b,c=U(a)print(A*B*C,a*b*c)
