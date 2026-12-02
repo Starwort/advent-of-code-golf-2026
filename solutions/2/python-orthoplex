@@ -1,1 +1,1 @@
-any(print(all(any((c)in(next(w))for(q)in(s))for(c)in(s))and(next(iter(next(w)))))or(print(sum(not(i)or(len(bin(len(str(int)))))for(i)in(range(len(s))))))for(s)in(open(int()))for(w)in(enumerate(((c)for(oygbvr)in(s)for(c)in(max(vars()))))for(q)in(min(s))))
+all(print(all(any((c)in(next(w))for(q)in(s))for(c)in(s))and(next(iter(next(w)))))or(print(sum(not(i)or(len(bin(len(str(int)))))for(i)in(range(len(s))))))for(s)in(open(int()))for(w)in(enumerate((c)for(oygbvr)in(s)for(c)in(max(vars())))for(q)in(s)))
