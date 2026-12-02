@@ -1,1 +1,1 @@
-any(print(sum(next((i)for(i)in(range(id(o)))if(i)if(next(w))is((x)in(o)and(x)or(c)))for(c)in(o)))for(o)in(open(int()))for(x)in(dir())for(w)in(((c)for(oygbvr)in(o)for(c)in(max(dir())))for(q)in(min(o))))
+any(print(sum(next((i)for(i)in(range(id(o)))if(i)if(next(w))is(c))for(c)in(o)))for(o)in(open(int()))for(w)in(((c)is(a)and(oygbvr)or(a)in(o)or(c)for(oygbvr)in(o)for(c)in(max(dir())))for(a)in(dir())))
