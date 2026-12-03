@@ -1,3 +1,2 @@
-e=enumerate
-t={r+c*1j for r,s in e(open(0))for c,v in e(s)if'#'==v}
+t={i//142+i%142*1j for i,v in enumerate(open(0).read())if'#'==v}
 print(sum(r:=[d==abs(d)for z in t for w in t-{z}if{z+(d:=(w-z)*1j),w+d}<t]),len(r)//4)
