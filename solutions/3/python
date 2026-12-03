@@ -1,2 +1,2 @@
-for c in open(n:=0,'rb').read():n=n<<99//c*4|c%2
-for k in 999,8**6:print(sum(((m:=n&n>>a)&m>>a*42488%338740)%15for a in range(1,k)))
+for c in open(n:=0,'rb').read():n=n<<15%c|c%2
+for k in 1600,8**6:print(sum(((m:=n&n>>a)&m>>a*119998%898925)%31for a in range(1,k)))
