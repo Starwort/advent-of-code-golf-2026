@@ -1,4 +1,3 @@
 e=enumerate
-s={x+y*1jfor y,l in e(open(0))for x,c in e(l)if"#"==c}
-a=[d.imag==0for p in s for q in s-{p}if{p+(d:=(q-p)*1j),q+d}<=s]
-print(sum(a)//2,len(a)//4)
+t={r+c*1j for r,s in e(open(0))for c,v in e(s)if'#'==v}
+print(sum(r:=[d==abs(d)for z in t for w in t-{z}if{z+(d:=(w-z)*1j),w+d}<t]),len(r)//4)
