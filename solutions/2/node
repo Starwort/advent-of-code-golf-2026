@@ -1,1 +1,1 @@
-process.stdin.some(a=>console.log(a.map(c=>t+=(l+=6,98417%c%7+5*t)%6+1,l=t=1)|t-1,l-6))
+process.stdin.some(a=>console.log(a.map(c=>t+=(l+=6,1e42*c%33+5*t)%6+1,l=t=0)|t,l-5))
