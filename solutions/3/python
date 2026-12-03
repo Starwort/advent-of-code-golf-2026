@@ -1,0 +1,4 @@
+e=enumerate
+s={x+y*1jfor y,l in e(open(0))for x,c in e(l)if"#"==c}
+a=[d.imag==0for p in s for q in s-{p}if{p+(d:=(q-p)*1j),q+d}<=s]
+print(sum(a)//2,len(a)//4)
