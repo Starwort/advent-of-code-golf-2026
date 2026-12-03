@@ -1,0 +1,1 @@
+s=io.read()P=4 for i=1,#s do P=P-(P+s:byte(i)//4%10)%6+6 end print(P-4,#s*6-5)
