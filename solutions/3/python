@@ -1,3 +1,3 @@
 n=0
-for c in open(0,'rb').read():n=n<<141**(c<11)|c%2
-for k in 141,6**6:print(sum(((m:=n&n>>a)&m>>a*282%79525).bit_count()for a in range(1,k)))
+for c in open(0,'rb').read():n=n<<99//c|c%2
+for k in 281,6**6:print(sum(((m:=n&n>>a)&m>>a*42488%84685).bit_count()for a in range(1,k)))
