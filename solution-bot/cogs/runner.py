@@ -15,6 +15,7 @@ from aoc_helper.data import DATA_DIR as aoc_data_dir
 from aoc_helper.data import DEFAULT_YEAR as YEAR
 from aoc_helper.interface import days_in_year
 from bot import Bot
+from config import ato_token
 from context import Context
 from discord.ext import commands
 from jishaku.codeblocks import Codeblock, codeblock_converter
@@ -114,10 +115,12 @@ class Runner(commands.Cog):
 
     def __init__(self, bot: Bot):
         self.bot = bot
-        self.session = aiohttp.ClientSession(headers={"User-Agent": USER_AGENT})
+        self.session = aiohttp.ClientSession(
+            headers={"User-Agent": USER_AGENT, "Authorization": f"Bearer {ato_token}"}
+        )
 
     async def async_init(self):
-        async with self.session.get("https://ato.pxeger.com/languages.json") as resp:
+        async with self.session.get("https://golf.boxcat.ovh/languages.json") as resp:
             self.languages: dict[str, LanguageMeta] = await resp.json()
         for lang, meta in self.languages.items():
             meta["ato_name"] = lang
@@ -245,9 +248,10 @@ class Runner(commands.Cog):
         stdout = ""
         stderr = ""
         async with websockets.connect(
-            "wss://ato.pxeger.com/api/v1/ws/execute",
+            "wss://golf.boxcat.ovh/api/v1/ws/execute",
             user_agent_header=(USER_AGENT),  # type: ignore
             ping_interval=None,
+            extra_headers={"Authorization": f"Bearer {ato_token}"},
         ) as ws:
             await ws.send(
                 msgpack.dumps(
