@@ -1,0 +1,5 @@
+a=input()[1:-1].split('] [')
+for k in-4,0:
+ s={0}
+ while s<(s:=s|{(y:=(int,eval)[b<'0'](('>'in b and str(x).replace(*b.split('->'))or'%d'%x+b[:'/'in b]+b,x//10,'%o'%x)[ord(b[-1])//58]))*(y|k<1e4)for x in s for b in a})and~k:k>>=1
+ print(sum(s))
