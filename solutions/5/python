@@ -1,2 +1,2 @@
 s={0}
-print(*[sum(s:=s|{(y:=int((int,eval)[b<'[0']((str(x).replace(b[1],q:=b[-2])+b[1:('>'in b)-1],x/10,'%o'%x)[ord(q)//58])))*(y<1e4)for x in s for b in a})for a in[input().split()]*21][2::18])
+print(*[sum(s:=s|{(y:=int(eval((str(x).replace(b[1],q:=b[-2])+b[1:('>'in b)-1]+'.','x/10','%o'%x)[ord(q)//58])))*(y<1e4)for x in s for b in a})for a in[input().split()]*21][2::18])
