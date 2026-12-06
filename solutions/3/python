@@ -1,2 +1,2 @@
 for c in open(n:=0,'rb').read():n=n<<25%c|c%2
-for k in 701,7**6:print(sum(((m:=n&n>>a*5)&m>>a*706%498461)%31for a in range(1,k)))
+for k in 8**9,498461:print(sum(((m:=n&n>>a*5)&m>>a*706%k)%31for a in range(1,k)))
