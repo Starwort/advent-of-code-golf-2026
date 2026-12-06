@@ -1,0 +1,5 @@
+t=k=0;l=[]
+for*s,in*open(0),l:
+ t+=k;l[-1:]=s;k=1
+ for _ in s*9:s+='?';k+=3<len({*s[::-k],'\n'})
+print(t,k)
