@@ -2,5 +2,5 @@ from scipy.sparse import*
 G=lil_array((2027,)*2)
 for l in open(0):G[eval(l.replace('-',',[')+']')]=1
 D=csgraph.johnson(G,0)
-_,p,_,q,*_,r=D[:,sum(D==80)>0]
-print(sum(D>40).argmin(),f'{47300+(q-p+491)*(q>p)@(r-p):,}'[:5])
+q,*_,r=(D-D[1])[3:,sum(D==80)>0]
+print(sum(D>40).argmin(),f'{47300+(q+491)*(q>0)@r:,}'[:5])
