@@ -1,0 +1,5 @@
+from sympy import*
+*l,=map(str.split,open(0))
+p=['SHOVEL','X',*{*sum(l,[])}]
+a,_=Matrix([[len(r)//2*(s==n)-r.count(s)*s.isupper()for s in p]+[*S([r[-1],r[0],'0,0'][len(r)-2])]for n,_,*r in l]).rref()
+for i in 0,1:print(*a[i,-2:],sep=',')
