@@ -1,4 +1,3 @@
 from sympy import*
 *l,=map(str.split,open(0))
-a,_=Matrix([[len(r)//2*(s==n)-("@"<s<"[">s in r)for s in('SHOVEL','X',*{*sum(l,[])})]+[*S(min('9^0-1,0',*r))]for n,_,*r in l]).rref()
-for i in 0,1:print(*a[i,-2:],sep=',')
+print('%s,%s '*2%(*Matrix([[len(r)//2*(s==r[0])-('@'<s<'['>s in r)for s in sum(l,['SHOVEL','X'])]+[*S(min('A*0,0',*r))]for r in l]).rref()[0][:2,-2:],))
