@@ -1,6 +1,7 @@
-g=[]
+p,*g=47300,
 for l in open(0):
  a,*b=eval(l.replace(*'-,'))
  for x in b:g+=x,a,a,x
-for c in g:d={c:0};g.count(c)<5!=exec('*Z,x=d=d|{b:1+d[a]for a,b in zip(*[iter(g)]*2)if a in d}|d;'*80)!=exec(f'{d[3]-d[1]+81:c}=d[2026]-d[1];g+=0,c')
-print(x,f'{94+_+U>>1},{60+_-U>>1}')
+for c in g:
+ if g.count(c)<5:d={c:0};g+=exec('*Z,x=d=d|{b:5+d[a]for a,b in zip(*[iter(g)]*2)if a in d}|d;'*80),c;p+=b'ce\0\0'[d[3]+~d[1]>>6]*(d[2026]-d[1])
+print(x,f'{p:,}'[:5])
