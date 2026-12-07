@@ -1,10 +1,9 @@
-Z=[i:=0]*2027;g=[()]*2027
+g=[()]*2027
 for l in open(0):
- u,*v=eval(l.replace(*'-,'))
- for x in v:g[u]+=x,;g[x]+=u,
-for w in 1,1j:
- while len(g[i])+Z[i]%3-2:i+=1
- for v in[{i}]*82:
-  for u in*v,:Z[u]+=w;v|={*g[u]}
-s=str(47+30j+(9+5j)/(Z[3]-Z[1])*(Z[-1]-Z[1]))
-print(Z.index(42+42j),s[1:3]+','+s[4:6])
+ a,*b=eval(l.replace(*'-,'))
+ for x in b:g[a]+=a,x;g[x]+=x,a
+h={}
+for v in g:
+ if len(v)==4:d={v[0]:0};exec('d={b:1+d[a]for a in d for b in g[a]}|d;'*80);h[d[1]-d[2]]=d[2026]-d[1],{*[*d][820:861]}
+s,a=h[-11];t,b=h[47]
+print(*a&b,f'{94+s+t>>1},{60+s-t>>1}')
