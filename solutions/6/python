@@ -1,9 +1,11 @@
-g=[()]*2027
+g=[()]*2028
 for l in open(0):
  a,*b=eval(l.replace(*'-,'))
- for x in b:g[a]+=a,x;g[x]+=x,a
+ for x in b:g[a]+=x,;g[x]+=a,
 h={}
+c=0
 for v in g:
- if len(v)==4:d={v[0]:0};exec('d={b:1+d[a]for a in d for b in g[a]}|d;'*80);h[d[1]-d[2]]=d[2026]-d[1],{*[*d][820:861]}
-s,a=h[-11];t,b=h[47]
-print(*a&b,f'{94+s+t>>1},{60+s-t>>1}')
+ if len(v)%3&2:d={c:0};exec('d|={b:1+d[a]for a in d for b in g[a]}|d;'*80);h[d[3]-d[1]]=d[2026]-d[1];g[-1]+=c,c
+ c+=1
+s,t=h[14],h[4]
+print([*d][-1],f'{94+s+t>>1},{60+s-t>>1}')
