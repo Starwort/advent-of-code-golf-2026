@@ -3,5 +3,5 @@ for l in open(0):
  a,*b=eval(l.replace(*'-,'))
  for x in b:g[a]+=x,;g[x]+=a,
 c=0
-for v in g:d={c:0};len(v)%3>1!=exec('d|={b:1+d[a]for a in d for b in g[a]}|d;'*80)!=exec(f'{d[3]-d[1]+81:c}=d[2026]-d[1];g[-1]+=c,c');c+=1
-print([*d][-1],f'{94+_+U>>1},{60+_-U>>1}')
+for v in g:d={c:0};len(v)%3>1!=exec('*Z,x=d=d|{b:1+d[a]for a in d for b in g[a]}|d;'*80)!=exec(f'{d[3]-d[1]+81:c}=d[2026]-d[1];g[-1]+=c,c');c+=1
+print(x,f'{94+_+U>>1},{60+_-U>>1}')
