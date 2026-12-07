@@ -1,7 +1,6 @@
-p,*g=47300,
-for l in open(0):
- a,*b=eval(l.replace(*'-,'))
- for x in b:g+=x,a,a,x
-for c in g:
- if g.count(c)<5:d={c:0};g+=exec('*Z,x=d=d|{b:5+d[a]for a,b in zip(*[iter(g)]*2)if a in d}|d;'*80),c;p+=~17%(d[3]-d[1]|117)*(d[2026]-d[1])
-print(x,f'{p:,}'[:5])
+from scipy.sparse import*
+G=lil_array((2027,)*2)
+for l in open(0):a,*b=eval(l.replace(*'-,'));G[a,b]=1
+D=csgraph.johnson(G,0)
+_,p,_,q,*_,r=D[:,sum(D==80)>0]
+print(sum(D>40).argmin(),f'{47300+(q-p+491)*(q>p)@(r-p):,}'[:5])
