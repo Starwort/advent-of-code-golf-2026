@@ -1,5 +1,5 @@
 from scipy.sparse import*
-G=lil_array((2027,)*2)
+G=eye(2027)>0
 for l in open(0):G[eval(l.replace('-',',[')+']')]=1
 D=csgraph.johnson(G,0)
 s=sum(D<41)

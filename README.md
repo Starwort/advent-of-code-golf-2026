@@ -34,6 +34,6 @@ Day | JavaScript (Node.js) | K (ngn/k) | Lua | Perl | Python | Python (Orthoplex
 3 | - | - | - | - | [127 - livingboxy](./solutions/3/python) | - | - | - | -
 4 | - | - | - | - | [107 - biz314](./solutions/4/python) | - | - | - | -
 5 | - | [103 - twobular](./solutions/5/k_ngn) | - | - | [183 - steffan1](./solutions/5/python) | - | - | - | -
-6 | - | [134 - twobular](./solutions/6/k_ngn) | - | - | [213 - biz314](./solutions/6/python) | - | - | - | -
+6 | - | [134 - twobular](./solutions/6/k_ngn) | - | - | [204 - rover_dover](./solutions/6/python) | - | - | - | -
 7 | - | - | - | - | [196 - livingboxy](./solutions/7/python) | - | - | - | -
 8 | - | [62 - twobular](./solutions/8/k_ngn) | - | - | [98 - livingboxy](./solutions/8/python) | - | - | - | -
