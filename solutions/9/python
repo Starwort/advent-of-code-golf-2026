@@ -1,5 +1,5 @@
 *R,=open(p:=0);W=len(R[0]);D={1:-1,2:-W,4:W,8:1}
-g=[15&'.  F L-  |7 J'.find(x)for x in''.join(R)]+[15]*W
+g=[15&'.  F L-  |7 J'.find(x)for x in''.join(R)+'#'*W]
 while p<2:
  l=g*1;s=z=0
  for v in g[:-W]:
@@ -7,6 +7,6 @@ while p<2:
   while d:=D.get(q,0):u+=d;q=(g[u]>>4or-1)^8//q
   for b in D:v|=(g[z+D[b]]*b>>3&17)*b;d|=b*(u-z==D[b])
   y=v>>4|~v%16*(5736>>v%16&1)
-  if y&y-1:v=15*-~y;s+=(1+z//W+z%W*1000)*(41278256>>y%8*4&15)
+  if~-y&y:v=15*-~y;s+=(1+z//W+z%W*1000)*(41278256>>y%8*4&15)
   g[z]=v|d&~y;z+=1
- if g==l:print(s);p+=1
+ p+=g==l!=print(s)
