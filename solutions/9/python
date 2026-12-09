@@ -1,5 +1,5 @@
-*R,=open(p:=0);W=141;D={1:-1,2:-W,4:W,8:1}
-g=[15&'.  F L-  |7 J'.find(x)for x in''.join(R)+'#'*W]
+W=141;D={1:-1,2:-W,4:W,8:1};p=0
+g=[15&'.  F L-  |7 J'.find(x)for x in open(0).read()+'#'*W]
 while p<2:
  l=g*1;s=z=0
  for v in g[:-W]:
