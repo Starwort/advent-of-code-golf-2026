@@ -1,6 +1,6 @@
 P=T=B=1
 for s in open(0).read().split('\n\n'):
- w=s.find('#@');a,b=([i for i,c in enumerate(s)if c==x]for x in'@S');v={}
+ a,b=([i for i,c in enumerate(s)if c==x]for x in'@S');v={};w=a[0]-1
  for*q,in zip(b,[0]*w),[a+[0]]:
   for*p,n in q:
    if((*p,)in v)<((max(map(v.get,zip(p)))or-n)<=B-n):v[*p]=n;q+=[[i+d*(s[i+d]>'#')for i in p]+[n+1]for d in(1,-1,w,-w)];q*=p!=b
