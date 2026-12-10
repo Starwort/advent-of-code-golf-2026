@@ -4,7 +4,7 @@ while p:
  s=z=0
  for v in g[:-W]:
   u=z;q=v*(p<72)>>4
-  while d:=D.get(q,0):u+=d;q=(g[u]>>4)^8//q
+  while d:=D.get(q,0):u+=d;q=g[u]>>4^8//q
   for b in D:v|=(g[Q:=z+D[b]]*b>>3&17)*b;d|=b*(u==Q)
   if~-(y:=v>>4|~v%16*(5736>>v%16&1))&y:v=15*-~y;s-=~(z//W+z%W*1000)*(4^6+6//y^19%y)
   g[z]=v|d&~y;z+=1
