@@ -1,15 +1,15 @@
-def a(Q,D={}):
- Q={0:{(*p,):0 for p in Q}};V={}
+def a(Q):
+ Q={0:Q};V={}
  while Q:
   for P in (B:=Q.pop(f:=min(Q))).keys()-V:
    V[P]=g=B[P]
    if f<g:return g
    for d in 1,-1,w,-w:
-    N=tuple(p+d*(s[p+d]>'#')for p in P);Q.setdefault(g+max(D.get((p,),1)for p in N),{})[N]=g+1
- return V
+    N=*(p+d*(s[p+d]>'#')for p in P),;Q.setdefault(g+max(D((p,),1)for p in N),{})[N]=g+1
+ return V.get
 A=B=1
 for s in open(0).read().split('\n\n'):
  w=~s.find('\n');s+='#'*(1-w)
- S,P=[[p for p,c in enumerate(s)if c==k]for k in'S@']
- D=a(zip(S));A*=sum(D[p,]for p in P);B*=a([P],D)
+ S,P=[{(p,):0 for p,c in enumerate(s)if c==k}for k in'S@']
+ D={}.get;A*=sum(map(D:=a(S),P));B*=a({sum(P,()):0})
 print(A,B)
