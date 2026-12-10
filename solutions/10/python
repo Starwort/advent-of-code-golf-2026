@@ -3,7 +3,7 @@ for s in open(0).read().split('\n\n'):
  a,b=([i for i,c in enumerate(s)if c==x]for x in'@S');v={};w=a[0]-1
  for*q,in zip(b,[0]*w),[a+[0]]:
   for*p,n in q:
-   if((*p,)in v)<1>(max(map(v.get,zip(p)))or-n)+n-B:v[*p]=n;q+=[[i+d*(s[i+d]>'#')for i in p]+[n+1]for d in(1,-1,w,-w)];q*=p!=b
+   if((*p,)in v)<1>(max(map(v.get,zip(p)))or-n)+n-B:v[*p]=n;q+=[[i+d*(s[i+d]>'#')for i in p]+[n+1]for d in(1,-1,w,-w)]
   B=n+9
- T*=n;P*=sum(v[i,]for i in a)
+ T*=v[*b];P*=sum(v[i,]for i in a)
 print(P,T)
