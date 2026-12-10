@@ -4,7 +4,7 @@ for s in open(0).read().split('\n\n'):
  for q in[(0,[i])for i in b],[(0,a)]:
   for n,p in q:
    if p==b:T*=n;break
-   if(*p,)not in v!=(max(map(v.get,zip(p)))or-n)<=B-n:v[*p]=n;q+=[(n+1,[i+d*(s[i+d]!='#')for i in p])for d in(1,-1,w,-w)]
+   if(*p,)not in v!=(max(map(v.get,zip(p)))or-n)<=B-n:v[*p]=n;q+=[(n+1,[i+d*(s[i+d]>'#')for i in p])for d in(1,-1,w,-w)]
   B+=n
  P*=sum(v[i,]for i in a)
 print(P,T)
