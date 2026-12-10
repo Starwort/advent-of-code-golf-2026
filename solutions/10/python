@@ -1,11 +1,9 @@
 from bisect import*
 P=T=1
-for s in open(0).read().split('\n\n'):
- w=s.find('\n')+1;a,b=((*[i for i,c in enumerate(s)if c==x],)for x in'@S');q=[(-1e9,0,a)]+[(1,0,(p,))for p in b];v={}
- while b not in v:
+for p in open(0).read().split('\n\n'):
+ w=~p.find('\n');s=p+'#'*-~-w;a,b=((*[i for i,c in enumerate(s)if c==x],)for x in'@S');q=[(-1e9,0,a)]+[(1,0,(p,))for p in b];v={}
+ while p!=b:
   _,n,p=q.pop()
-  if p not in v:
-   v[p]=n
-   for d in-1,1,w,-w:u=*(i+d*(s[i+d]>'#')for i in p),;insort(q,(~n-(max(map(v.get,zip(u)))or 0),n+1,u))
- P*=sum(map(v.get,zip(a)));T*=v[b]
+  if p not in v:v[p]=n;[insort(q,(~n-max(map(v.get,zip(u:=(*(i+d*(s[i+d]>'#')for i in p),)),b)),n+1,u))for d in(-1,1,w,-w)]
+ P*=sum(v[p,]for p in a);T*=n
 print(P,T)
