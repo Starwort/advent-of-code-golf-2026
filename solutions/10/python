@@ -1,7 +1,7 @@
 P=T=B=1
 for s in open(0).read().split('\n\n'):
  w=s.find('#@');a,b=([i for i,c in enumerate(s)if c==x]for x in'@S');v={}
- for q in[*zip([0]*w,b)],[[0]+a]:
+ for*q,in zip([0]*w,b),[[0]+a]:
   for n,*p in q:
    if(*p,)not in v!=(max(map(v.get,zip(p)))or-n)<=B-n:v[*p]=n;q+=[[n+1]+[i+d*(s[i+d]>'#')for i in p]for d in(1,-1,w,-w)];q*=p!=b
   B=n+9
