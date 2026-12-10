@@ -6,6 +6,6 @@ for s in open(0).read().split('\n\n'):
   _,n,p=q.pop()
   if p not in v:
    v[p]=n
-   for d in-1,1,w,-w:u=*(i+d*(s[i+d]!='#')for i in p),;insort(q,(~n-(max(map(v.get,zip(u)))or 0),n+1,u))
+   for d in-1,1,w,-w:u=*(i+d*(s[i+d]>'#')for i in p),;insort(q,(~n-(max(map(v.get,zip(u)))or 0),n+1,u))
  P*=sum(map(v.get,zip(a)));T*=v[b]
 print(P,T)
