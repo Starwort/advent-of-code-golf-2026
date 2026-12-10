@@ -1,11 +1,11 @@
-def a(Q):
- Q={0:Q};V={}
- while Q:
-  for P in(B:=Q.pop(f:=min(Q))).keys()-V:
-   V[P]=g=B[P]
-   if f<g:return g
-   for d in-1,1,w,-w:N=*(p+d*(s[p+d]>'#')for p in P),;Q.setdefault(g+max(map(D,zip(N))),{})[N]=g+1
- return V.get
-A=B=1
-for s in open(0).read().split('\n\n'):w=~s.find('\n');s+='#'*(1-w);S,P=[{(p,):0 for p,c in enumerate(s)if c==k}for k in'S@'];D=len;A*=sum(map(D:=a(S),P));B*=a({sum(P,()):0})
-print(A,B)
+from bisect import*
+P=T=1
+for s in open(0).read().split('\n\n'):
+ w=s.find('\n')+1;a,b=((*[i for i,c in enumerate(s)if c==x],)for x in'@S');q=[(-1e9,0,a)]+[(1,0,(p,))for p in b];v={}
+ while b not in v:
+  _,n,p=q.pop()
+  if p not in v:
+   v[p]=n
+   for d in-1,1,w,-w:u=*(i+d*(s[i+d]!='#')for i in p),;insort(q,(~n-(max(map(v.get,zip(u)))or 0),n+1,u))
+ P*=sum(map(v.get,zip(a)));T*=v[b]
+print(P,T)
