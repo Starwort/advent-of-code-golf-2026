@@ -1,49 +1,15 @@
-from heapq import *
-from math import prod
-from sys import stdin
-
-type Grid = dict[complex, str]
-type Pos = tuple[complex, ...]
-type Dists = dict[Pos, int]
-
-DIRS = (1, -1, 1j, -1j)
-
-def astar(
-    ipos: Pos, grid: Grid, dists: Dists | None = None
-) -> tuple[int, Dists]:
-    states, visits, i = [(0, 0, 0, ipos)], {}, 0
-    while states:
-        _, _, dist, pos = heappop(states)
-
-        if pos in visits: continue
-        visits[pos] = dist
-
-        if dists and all(grid[m] == "S" for m in pos): break
-
-        for d in DIRS:
-            i += 1
-            npos = tuple(m + d * (m + d in grid) for m in pos)
-            nlb = dist
-            if dists: nlb += max(dists[(p,)] for p in npos)
-            heappush(states, (nlb, i, dist + 1, npos))
-    return dist, visits
-
-def solve(inp: str) -> tuple[int, int]:
-    grid: Grid = {
-        (x + 1j * y): c
-        for y, l in enumerate(inp.splitlines())
-        for x, c in enumerate(l) if c not in "#\n"
-    }
-
-    shelters = (*(p for p, c in grid.items() if c == "S"),)
-    movers = (*(p for p, c in grid.items() if c == "@"),)
-
-    dists_p1: Dists = {
-        k: v for s in shelters for k, v in astar((s,), grid)[1].items()
-    }
-    dist_p2 = astar(movers, grid, dists_p1)[0]
-
-    return sum(dists_p1[(m,)] for m in movers), dist_p2
-
-for r in zip(*[solve(inp) for inp in stdin.read().split("\n\n")]):
-    print(prod(r))
+def a(Q,D={}):
+ Q={0:{(*p,):0 for p in Q}};V={}
+ while Q:
+  for P in (B:=Q.pop(f:=min(Q))).keys()-V:
+   V[P]=g=B[P]
+   if f<g:return g
+   for d in 1,-1,w,-w:
+    N=tuple(p+d*(s[p+d]>'#')for p in P);Q.setdefault(g+max(D.get((p,),1)for p in N),{})[N]=g+1
+ return V
+A=B=1
+for s in open(0).read().split('\n\n'):
+ w=~s.find('\n');s+='#'*(1-w)
+ S,P=[[p for p,c in enumerate(s)if c==k]for k in'S@']
+ D=a(zip(S));A*=sum(D[p,]for p in P);B*=a([P],D)
+print(A,B)
