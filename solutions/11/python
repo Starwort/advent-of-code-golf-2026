@@ -1,3 +1,3 @@
-M=9**99;N=2*M;D=[p:=2026*N,I:=M*M-1,-I]
-for l in open(0):_,_,a,o,b,*c=l.split();r=44-ord(o);k=N*int(min(a,b));h='>'in c;t=(int(*c[-1:]or[M])+h)*N-M;d=0;D=[r*z+k+0*(d:=d+z)if h^(z<t)else z for z in D]+[t+d%M,r*(t-d%M)+k]
-print(D[0]//N,sum(z*(z<p)for z in D)%M)
+M=9**99;N=2*M;D=[2026*N,I:=M*M-1,-I]
+for l in[*open(0),'0 0 0 + 0 2026']:_,_,a,o,b,*c=l.split();r=44-ord(o);k=N*int(min(a,b));h='>'in c;t=(int(*c[-1:]or[M])+h)*N;d=0;D=[r*z+k+0*(d:=d+z)if h^(z<t)else z for z in D]+[t-M+d%M,r*(t-M-d%M)+k]
+print(D[0]//N,d%M)
