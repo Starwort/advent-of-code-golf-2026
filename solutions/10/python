@@ -1,9 +1,7 @@
-P=T=B=1
+from functools import*
+P=T=1
 for s in open(0).read().split('\n\n'):
- a,b=([i for i,c in enumerate(s)if c==x]for x in'@S');v={};w=a[0]-1
- for*q,in zip(b,[0]*w),[a+[0]]:
-  for*p,n in q:
-   if((*p,)in v)<1>(max(map(v.get,zip(p)))or-n)+n-B:v[*p]=n;q+=[[i+d*(s[i+d]>'#')for i in p]+[n+1]for d in(1,-1,w,-w)]
-  B=n+9
- T*=v[*b];P*=sum(v[i,]for i in a)
+ a=[i for i,c in enumerate(s)if'@'==c];w=a[0]-1;f=cache(lambda n,q,*p:all(f(n,j)for j in p)and any([f(n-1,*[j+d*(s[j+d]>'#')for j in(q,*p)])for d in(1,-1,w,-w)if n]or['R'<s[q]]));n=z=0
+ while~-f(n,*a*2):z+=sum(1-f(n,i)for i in a);n+=1
+ P*=z;T*=n
 print(P,T)
