@@ -1,6 +1,6 @@
 D=-1,1,20,-20
 r={}
 for b in open(n:=0).read().split('\n'*3)*50:
- for h,i,d in(q:=[(p:=D[n%5-1],-9*p,0)]):r[j:=n//180,b[6],p,i]=d;q+=[(y,i+y,d+k)for y in D if(k:=r.get((j-1,c:=b[i+200-390*0**j],h,10*y),'.'==c!=h!=-y))]
+ for h,i,d in(q:=[(p:=D[n%-5],-9*p,0)]):r[j:=n//180,b[6],p,i]=d;q+=[(y,i+y,d+k)for y in D if(k:=r.get((j-1,c:=b[i+200-390*0**j],h,10*y),'.'==c!=h!=-y))]
  n+=1
 print(r[9,'T',1,10]-1)
