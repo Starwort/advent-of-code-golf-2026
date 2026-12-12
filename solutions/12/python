@@ -1,11 +1,7 @@
-from functools import*
-L=open(0).read()
-@cache
-def f(a,p,e,j):
- if a<'0':return'.'==a!=p!=-e
- b=L.index(a+'"')+194+381*0**j;q=[(-9*p,p,0)]
- for i,p,d in q:
-  if i==10*e:return d
-  for y in-1,1,20,-20:
-   if 190>abs(i)and(k:=f(L[b+i],p,y,j-1)):q+=(i+y,y,d+k),
-print(f('T',1,1,9)-1)
+D=-1,1,20,-20
+r={}
+for b in open(n:=0).read().split('\n'*3)*10:
+ j=n//36;n+=1
+ for p in D:
+  for i,h,d in(q:=[(-9*p,p,0)]):r[j,b[6],p,i]=d;q+=[(i+y,y,d+k)for y in D if(k:=r.get((j-1,c:=b[(200+i+381*0**j)%771],h,10*y),'.'==c!=h!=-y))]
+print(r[9,'T',1,10]-1)
