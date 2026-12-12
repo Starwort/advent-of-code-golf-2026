@@ -40,3 +40,4 @@ Day | JavaScript (Node.js) | K (ngn/k) | Lua | Perl | Python | Python (Orthoplex
 9 | - | - | - | - | [363 - biz314](./solutions/9/python) | - | - | - | -
 10 | - | - | - | - | [324 - biz314](./solutions/10/python) | - | - | - | -
 11 | - | - | - | - | [239 - _tessaract](./solutions/11/python) | - | - | - | -
+12 | - | - | - | - | [286 - _tessaract](./solutions/12/python) | - | - | - | -
