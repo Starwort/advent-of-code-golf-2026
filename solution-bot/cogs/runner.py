@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from sys import version as py_version
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 import aiohttp
 import aoc_helper
@@ -77,9 +77,8 @@ class LanguageMeta(TypedDict):
     internal_name: str  # custom
     ato_name: str  # custom
     disallowed_regex: str | None  # custom
-    # this is wrong - it sometimes won't be present - but I don't remember how
-    # to do that
-    se_class: str | None
+    se_class: NotRequired[str]
+    license: NotRequired[str]
     # ignoring the rest of the fields for now
 
 
@@ -120,20 +119,27 @@ class Runner(commands.Cog):
         )
 
     async def async_init(self):
+        await self.load_languages()
+
+    async def load_languages(self):
         async with self.session.get("https://golf.boxcat.ovh/languages.json") as resp:
-            self.languages: dict[str, LanguageMeta] = await resp.json()
-        for lang, meta in self.languages.items():
+            resp.raise_for_status()
+            languages: dict[str, LanguageMeta] = await resp.json()
+
+        for lang, meta in languages.items():
             meta["ato_name"] = lang
             meta["internal_name"] = lang
             meta["disallowed_regex"] = None
-        self.language_lookup: dict[str, LanguageMeta] = {
-            lang.lower(): meta for lang, meta in self.languages.items()
-        } | {meta["name"].lower(): meta for meta in self.languages.values()}
+        language_lookup: dict[str, LanguageMeta] = {
+            lang.lower(): meta for lang, meta in languages.items()
+        } | {meta["name"].lower(): meta for meta in languages.values()}
 
-        self.load_variants()
+        self.load_with_variants(languages, language_lookup)
 
-    def load_variants(self):
-        extra_langs = {}
+    def load_with_variants(
+        self, languages: dict[str, LanguageMeta], language_lookup: dict[str, LanguageMeta]
+    ):
+        extra_langs: dict[str, LanguageMeta] = {}
         for variant, rule in {
             "no-ws": {"name": "No Whitespace", "disallowed_regex": r"\s"},
             "orthoplex": {
@@ -141,23 +147,30 @@ class Runner(commands.Cog):
                 "disallowed_regex": r"[^a-z()]|eval|exec",
             },
         }.items():
-            extra_langs |= {
-                f"{lang}-{variant}": {
+            for lang, meta in languages.items():
+                variant_meta: LanguageMeta = {
                     "name": f"{meta['name']} ({rule['name']})",
                     "ato_name": meta["internal_name"],
                     "internal_name": f"{lang}-{variant}",
                     "version": meta["version"],
                     "disallowed_regex": rule["disallowed_regex"],
                 }
-                for lang, meta in self.languages.items()
-            }
-        self.languages |= extra_langs
-        self.language_lookup |= {
+
+                if "license" in meta: 
+                    variant_meta["license"] = meta["license"]
+
+                extra_langs |= {f"{lang}-{variant}": variant_meta}
+
+        languages |= extra_langs
+        language_lookup |= {
             lang.lower(): meta for lang, meta in extra_langs.items()
         }
-        self.language_lookup |= {
+        language_lookup |= {
             meta["name"].lower(): meta for meta in extra_langs.values()
         }
+
+        self.languages = languages
+        self.language_lookup = language_lookup
 
     def get_language(
         self, language: str, top_n: int = 3
@@ -181,6 +194,18 @@ class Runner(commands.Cog):
                     filtered.append((self.language_lookup[lang], score))
                     found.add(self.language_lookup[lang]["name"])
             return None, filtered[:top_n]
+
+    @commands.command(name="reload-langs")
+    async def reload_langs(self, ctx: Context):
+        """Reload the available languages from the gateway.
+        """
+        try:
+            await self.load_languages()
+        except (aiohttp.ClientResponseError, TimeoutError, json.JSONDecodeError):
+            await ctx.reply("Gateway gave an invalid response")
+            return
+        
+        await ctx.reply("Reloaded languages")
 
     @commands.command(name="search-langs", aliases=["langs"])
     async def search_langs(self, ctx: Context, query: str):
@@ -376,9 +401,13 @@ class Runner(commands.Cog):
             await ctx.reply("Don't cheat, that's not cool")
             return
         language = ato_lang["name"]
+        language_info = ato_lang['version']
+        license_info = ato_lang.get("license")
+        if license_info is not None:
+            language_info += f"; please read the [license]({license_info})"
         await ctx.reply(
             f"Running your code ({len(code.content.encode())} bytes) in"
-            f" {language} ({ato_lang['version']})..."
+            f" {language} ({language_info})..."
         )
         async with ctx.typing():
             answers = await self.execute(
