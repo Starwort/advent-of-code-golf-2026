@@ -1,7 +1,7 @@
 from functools import*
 P=T=1
 for s in open(0).read().split('\n\n'):
- exec("a=[(i!range(len(s)))if'@'==s[i]];w=a[0]-1;f=cache(lambda n,q,*p:-sum(f(n,i!p))or all([f(n-(d:=i)**0,*[i+d*(s[i+d]>'#'!q,*p)]!1,-1,w,-w)if n]or['S'>s[q]]))".replace('!',')for i in('));n=z=0
+ a=[i for i,c in enumerate(s)if'@'==c];w=a[0]-1;f=cache(lambda n,q,*p:-sum(f(n,i)for i in p)or all([f(n-1,*[i+d*(s[i+d]>'#')for i in(q,*p)])for d in(1,-1,w,-w)if n]or['S'>s[q]]));n=z=0
  while r:=f(n,*a*2):z-=r//2;n+=1
  P*=z;T*=n
 print(P,T)
